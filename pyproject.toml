@@ -1,14 +1,20 @@
 [tool.poetry]
-name = "gics"
-version = "0.2.1"
+name = "py-gics-updated"
+version = "0.2.2"
 description = "This library provides a way to parse, manipulate and analyze GICS codes."
-authors = ["dorklein <dorklein2@gmail.com>"]
+authors = [
+    "dorklein <dorklein2@gmail.com>",
+    "dornech <dornech@gmx.de>"
+]
 license = "MIT"
 readme = "README.md"
 
-[tool.poetry.dependencies]
-python = "^3.7"
+packages = [
+    { include = "gics" }
+]
 
+[tool.poetry.dependencies]
+python = ">=3.7"
 
 [build-system]
 requires = ["poetry-core"]

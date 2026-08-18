@@ -1,19 +1,22 @@
 # GICS
 This library provides a way to parse, manipulate and analyze [GICS](https://en.wikipedia.org/wiki/Global_Industry_Classification_Standard) codes. GICS (Global Industry Classification Standard) is a classification system by [MSCI](https://www.msci.com/gics)
 
+The original package https://github.com/dorklein/py-gics was fork-updated here https://github.com/ErnstHaagsman/py-gics but not published. Neither were the changes pulled.
+This fork was then upgraded to consistent and not deprecated setup/packaging interface.
+
 ## Installation
 
 ### poetry
 ```shell
-poetry add gics
+poetry add py-gics-updated
 ```
 ### pip
 ```
-pip install gics
+pip install py-gics-updated
 ```
 ## Usage
 In practice, GICS codes are represented by strings (just as dates can be). This library provides a wrapper for the string that allows the user to manipulate and display the represented GICS code in different ways.
-To wrap a string representing a GIChttps://github.com/dorklein/py-gicsS code, just build a new instance of GICS passing the string as the first argument.
+To wrap a string representing a GICS code, just build a new instance of GICS passing the string as the first argument.
 
 ## Example
 ```python
@@ -40,7 +43,7 @@ Note that creating an empty GICS will mark it as invalid but can still be used t
 ```
 @class      GICS GICS
 @param      {string}  code     GICS code to parse. Valid GICS codes are strings 2 to 8 characters long, with even length.
-@param      {string}  version  Version of GICS definition to use. By default the latest definition is used. Versions are named after the date in which they became effective, following the format YYYYMMDD. Current available versions are: 20140228 and 20160901 and 20180929 and 20230318 (default).
+@param      {string}  version  Version of GICS definition to use. By default the latest in the package available definition (so far 2023-0318 with description updates form 2025) is used. Versions are named after the date in which they became effective, following the format YYYYMMDD. Current available versions are: 20140228 and 20160901 and 20180929 and 20230318 (default).
 @throws     {Error}            Throws error if the version is invalid/unsupported.
 ```
 #### Example
@@ -247,7 +250,7 @@ GICS('invalid').contains_immediate(GICS('invalid'))  # false
 ```
 
 
-### Publish with poetry
+### Publish with poetry - replaced by GitHub Action
 ```bash
 # Make sure to update the version in pyproject.toml
 poetry build
